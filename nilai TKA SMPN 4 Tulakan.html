@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman Nilai TKA SMP Negeri 4 Tulakan</title>
+    <style>
+        /* Gaya Utama (Tema Dominan Biru) */
+        :root {
+            --primary-blue: #0d47a1;
+            --light-blue: #e3f2fd;
+            --accent-blue: #1565c0;
+            --dark-blue: #0a2f6c;
+            --text-dark: #333333;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-blue);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--dark-blue);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            margin-top: 5px;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        /* Halaman Sambutan */
+        .sambutan-text {
+            text-align: justify;
+            text-justify: inter-word;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .ttd {
+            margin-top: 30px;
+            text-align: right;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .btn {
+            background-color: var(--accent-blue);
+            color: var(--white);
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(21, 101, 192, 0.3);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(13, 71, 161, 0.4);
+        }
+
+        .btn-back {
+            background-color: #6c757d;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        .btn-back:hover {
+            background-color: #495057;
+        }
+
+        /* Halaman Pengecekan */
+        .hidden {
+            display: none;
+        }
+
+        .form-group {
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--primary-blue);
+        }
+
+        .input-control {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px 20px;
+            font-size: 1.1rem;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            outline: none;
+            transition: border-color 0.3s;
+            text-align: center;
+        }
+
+        .input-control:focus {
+            border-color: var(--accent-blue);
+        }
+
+        /* Notifikasi dan Hasil */
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .result-table, .master-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .result-table th, .result-table td, .master-table th, .master-table td {
+            border: 1px solid #bdc3c7;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .result-table th, .master-table th {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .result-table tr:nth-child(even), .master-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .badge {
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        .badge-kurang { background-color: #f8d7da; color: #721c24; }
+        .badge-memadai { background-color: #d1ecf1; color: #0c5460; }
+        .badge-baik { background-color: #d4edda; color: #155724; }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 id="main-title">Pengumuman Hasil Nilai TKA SMP Negeri 4 Tulakan</h1>
+        <p>Tahun Ajaran 2025/2026</p>
+    </header>
+
+    <div class="container">
+        
+        <div id="page-sambutan" class="card">
+            <p class="sambutan-text">
+                Assalamu’alaikum Warahmatullahi Wabarakatuh,<br><br>
+                Puji syukur kita panjatkan kehadirat Allah SWT atas segala rahmat dan karunia-Nya sehingga kita dapat sampai pada tahapan penting di tahun ajaran 2025/2026 ini. Kami mengucapkan selamat dan apresiasi yang setinggi-tingginya kepada seluruh siswa kelas IX SMP Negeri 4 Tulakan yang telah berjuang dengan sungguh-sungguh dalam menempuh Tes Kemampuan Akademik (TKA). Hasil yang diumumkan hari ini merupakan cerminan dari kerja keras, ketekunan, dan doa yang telah kalian tanamkan selama proses pembelajaran.
+            </p>
+            <p class="sambutan-text">
+                Bagi anak-anakku sekalian, apa pun hasil yang kalian dapatkan, jadikan ini sebagai batu loncatan untuk terus belajar dan berkembang di jenjang pendidikan berikutnya. Kelulusan dan nilai ini bukanlah akhir, melainkan awal dari gerbang masa depan yang lebih luas. Teruslah menjaga nama baik almamater, tingkatkan budi pekerti, dan tatap masa depan dengan rasa optimis yang tinggi. Terima kasih pula kami sampaikan kepada Bapak/Ibu wali murid yang senantiasa mendampingi dan mendoakan putra-putrinya.
+            </p>
+            <div class="ttd">
+                <p>Wassalamu’alaikum Warahmatullahi Wabarakatuh,</p>
+                <br>
+                <p><strong>Kepala Sekolah SMP Negeri 4 Tulakan</strong></p>
+            </div>
+
+            <div class="btn-container">
+                <button class="btn" onclick="switchPage('page-cek')">▶ MENU CEK NILAI TKA ◀</button>
+            </div>
+        </div>
+
+        <div id="page-cek" class="card hidden">
+            <h2 style="color: var(--primary-blue); text-align: center; margin-bottom: 20px;">Pencarian Nilai TKA Siswa</h2>
+            
+            <div class="form-group">
+                <label for="nisn-input">Masukkan NISN Siswa / Kode Admin :</label>
+                <input type="text" id="nisn-input" class="input-control" placeholder="Contoh: 0118983415" autocomplete="off">
+                <div style="margin-top: 15px;">
+                    <button class="btn" style="padding: 10px 25px; font-size: 1rem;" onclick="prosesCek()">Cek Nilai</button>
+                </div>
+            </div>
+
+            <div id="error-zone"></div>
+
+            <div id="result-zone" class="hidden">
+                <h3 style="margin-top: 25px; color: var(--accent-blue);">Hasil Nilai Ujian TKA</h3>
+                <table class="result-table">
+                    <tr><th colspan="2" style="text-align: center;">Biodata Siswa</th></tr>
+                    <tr><td><strong>Nama Peserta</strong></td><td id="res-nama"></td></tr>
+                    <tr><td><strong>NISN</strong></td><td id="res-nisn"></td></tr>
+                    <tr><th colspan="2" style="text-align: center;">Nilai Mata Pelajaran</th></tr>
+                    <tr><td>Matematika</td><td id="res-mat"></td></tr>
+                    <tr><td>Bahasa Indonesia</td><td id="res-ind"></td></tr>
+                </table>
+            </div>
+
+            <div id="secret-zone" class="hidden">
+                <h3 style="margin-top: 25px; color: #d35400; text-align: center;">[MODE RAHASIA: MASTER DATA KELULUSAN SISWA]</h3>
+                <p style="text-align: center; margin-bottom: 10px; font-weight: bold; color: #e67e22;">Mengabaikan Jadwal & Menampilkan Status Kelulusan Semua Siswa</p>
+                <div style="overflow-x: auto;">
+                    <table class="master-table" id="master-table-body">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nomor Peserta</th>
+                                <th>NISN</th>
+                                <th>Nama Siswa</th>
+                                <th>Status Kelulusan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <button class="btn btn-back" onclick="kembaliKeSambutan()">Kembali ke Halaman Utama</button>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; 2026 SMP Negeri 4 Tulakan. All Rights Reserved.
+    </footer>
+
+    <script>
+        // Data internal 120 siswa sesuai dokumen asli
+        const databaseSiswa = [
+            { no: 1, noPeserta: "T2-26-05-21-0037-0001-8", nisn: "0118983415", nama: "RIRIN FEBRIANTI", ttl: "Pacitan, 10 Februari 2011", mat: "30.00 (Kurang)", ind: "73.33 (Memadai)" },
+            { no: 2, noPeserta: "T2-26-05-21-0037-0002-7", nisn: "0113732244", nama: "RACHEL ASFAUL FIRMANSYAH", ttl: "Pacitan, 8 Januari 2011", mat: "36.67 (Memadai)", ind: "36.67 (Kurang)" },
+            { no: 3, noPeserta: "T2-26-05-21-0037-0003-6", nisn: "0101600588", nama: "KARINA ELLSA SAPUTRI", ttl: "PACITAN, 7 Juli 2010", mat: "36.67 (Memadai)", ind: "56.67 (Memadai)" },
+            { no: 4, noPeserta: "T2-26-05-21-0037-0004-5", nisn: "0112203012", nama: "RAFI ALFIANSYAH", ttl: "Pacitan, 1 Juni 2011", mat: "43.33 (Memadai)", ind: "43.33 (Kurang)" },
+            { no: 5, noPeserta: "T2-26-05-21-0037-0005-4", nisn: "0101951559", nama: "SEPTIA FAJARWATI", ttl: "Pacitan, 20 September 2010", mat: "36.67 (Memadai)", ind: "60.00 (Memadai)" },
+            { no: 6, noPeserta: "T2-26-05-21-0037-0006-3", nisn: "0115009279", nama: "KEYLA ANDYESTA", ttl: "Pacitan, 16 Mei 2011", mat: "46.67 (Memadai)", ind: "86.67 (Baik)" },
+            { no: 7, noPeserta: "T2-26-05-21-0037-0007-2", nisn: "0114564294", nama: "ANISA WULANDARI", ttl: "Pacitan, 6 Mei 2011", mat: "30.00 (Kurang)", ind: "56.67 (Memadai)" },
+            { no: 8, noPeserta: "T2-26-05-21-0037-0008-9", nisn: "0111461429", nama: "RINDU FIATURROH MADANI", ttl: "Pacitan, 31 Juli 2011", mat: "56.67 (Baik)", ind: "83.33 (Baik)" },
+            { no: 9, noPeserta: "T2-26-05-21-0037-0009-8", nisn: "0111157539", nama: "AYU INDAH PALANG KUSUMA", ttl: "Madiun, 21 September 2011", mat: "30.00 (Kurang)", ind: "70.00 (Memadai)" },
+            { no: 10, noPeserta: "T2-26-05-21-0037-0010-7", nisn: "0103583184", nama: "SHERLY SRI MUDIYA", ttl: "Pacitan, 7 Juli 2010", mat: "40.00 (Memadai)", ind: "76.67 (Baik)" },
+            { no: 11, noPeserta: "T2-26-05-21-0037-0011-6", nisn: "0093446514", nama: "NURKHASANAH", ttl: "PACITAN, 7 Juni 2010", mat: "50.00 (Memadai)", ind: "76.67 (Baik)" },
+            { no: 12, noPeserta: "T2-26-05-21-0037-0012-5", nisn: "0106609345", nama: "ALVIN DITA PRATAMA", ttl: "Pacitan, 26 Desember 2010", mat: "23.33 (Kurang)", ind: "63.33 (Memadai)" },
+            { no: 13, noPeserta: "T2-26-05-21-0037-0013-4", nisn: "0106060310", nama: "KHUSNUL NAFI'AH", ttl: "PACITAN, 24 Maret 2010", mat: "60.00 (Baik)", ind: "90.00 (Baik)" },
+            { no: 14, noPeserta: "T2-26-05-21-0037-0014-3", nisn: "0111690653", nama: "HANIVA AULIA AJIJAH", ttl: "PACITAN, 19 Juni 2011", mat: "43.33 (Memadai)", ind: "73.33 (Memadai)" },
+            { no: 15, noPeserta: "T2-26-05-21-0037-0015-2", nisn: "0117989041", nama: "KARUNIA ARIANTI", ttl: "PACITAN, 29 Juni 2011", mat: "30.00 (Kurang)", ind: "73.33 (Memadai)" },
+            { no: 16, noPeserta: "T2-26-05-21-0037-0016-9", nisn: "0111077430", nama: "WHINA PATRICIA RAHIMSYAH", ttl: "Pacitan, 10 November 2011", mat: "26.67 (Kurang)", ind: "70.00 (Memadai)" },
+            { no: 17, noPeserta: "T2-26-05-21-0037-0017-8", nisn: "0115032940", nama: "POPY RENATA MEISYAHRANI", ttl: "PACITAN, 16 Mei 2011", mat: "56.67 (Baik)", ind: "83.33 (Baik)" },
+            { no: 18, noPeserta: "T2-26-05-21-0037-0018-7", nisn: "0107957146", nama: "RIAN PRATAMA", ttl: "PACITAN, 17 September 2010", mat: "26.67 (Kurang)", ind: "80.00 (Baik)" },
+            { no: 19, noPeserta: "T2-26-05-21-0037-0019-6", nisn: "0111732658", nama: "MUHAMMAD ADITA PRATAMA", ttl: "Pacitan, 22 Juni 2011", mat: "46.67 (Memadai)", ind: "53.33 (Memadai)" },
+            { no: 20, noPeserta: "T2-26-05-21-0037-0020-5", nisn: "0119164069", nama: "ARSYA NUR FEBRIANTI", ttl: "KOTA MADIUN, 24 Februari 2011", mat: "33.33 (Memadai)", ind: "66.67 (Memadai)" },
+            { no: 21, noPeserta: "T2-26-05-21-0037-0021-4", nisn: "0115860523", nama: "TYAS EVITA SARI", ttl: "PACITAN, 9 Maret 2011", mat: "33.33 (Memadai)", ind: "66.67 (Memadai)" },
+            { no: 22, noPeserta: "T2-26-05-21-0037-0022-3", nisn: "0108425463", nama: "MELANI ANDRAENI", ttl: "PACITAN, 10 Mei 2010", mat: "50.00 (Memadai)", ind: "56.67 (Memadai)" },
+            { no: 23, noPeserta: "T2-26-05-21-0037-0023-2", nisn: "0105768510", nama: "VELIN NOVITA", ttl: "PACITAN, 5 Mei 2010", mat: "53.33 (Memadai)", ind: "83.33 (Baik)" },
+            { no: 24, noPeserta: "T2-26-05-21-0037-0024-9", nisn: "0112055311", nama: "AULIA NUR AFIFAH", ttl: "Pacitan, 19 Maret 2011", mat: "23.33 (Kurang)", ind: "46.67 (Kurang)" },
+            { no: 25, noPeserta: "T2-26-05-21-0037-0025-8", nisn: "0103379031", nama: "DISTA KUMALA SARI", ttl: "Pacitan, 27 Desember 2010", mat: "40.00 (Memadai)", ind: "50.00 (Memadai)" },
+            { no: 26, noPeserta: "T2-26-05-21-0037-0026-7", nisn: "0102224538", nama: "RESTU ILMI ZULI EZIA", ttl: "PACITAN, 22 Juli 2010", mat: "46.67 (Memadai)", ind: "73.33 (Memadai)" },
+            { no: 27, noPeserta: "T2-26-05-21-0037-0027-6", nisn: "0118843815", nama: "AZZAHRA FADILLA PUTRI", ttl: "Jakarta, 13 Januari 2011", mat: "40.00 (Memadai)", ind: "53.33 (Memadai)" },
+            { no: 28, noPeserta: "T2-26-05-21-0037-0028-5", nisn: "0103941750", nama: "ARIF TIRTA NOVIAN", ttl: "Pacitan, 3 Oktober 2010", mat: "26.67 (Kurang)", ind: "40.00 (Kurang)" },
+            { no: 29, noPeserta: "T2-26-05-21-0037-0029-4", nisn: "0103189903", nama: "EKA NUR WIDIYA SARI", ttl: "PACITAN, 15 Juni 2010", mat: "30.00 (Kurang)", ind: "43.33 (Kurang)" },
+            { no: 30, noPeserta: "T2-26-05-21-0037-0030-3", nisn: "0114410004", nama: "RANGGA PRASETYO", ttl: "Pacitan, 13 Maret 2011", mat: "43.33 (Memadai)", ind: "56.67 (Memadai)" },
+            { no: 31, noPeserta: "T2-26-05-21-0037-0031-2", nisn: "0104086547", nama: "TANIA ANINDITA", ttl: "Pacitan, 5 Juli 2010", mat: "46.67 (Memadai)", ind: "86.67 (Baik)" },
+            { no: 32, noPeserta: "T2-26-05-21-0037-0032-9", nisn: "0115146275", nama: "ANUGRAH NURROHMAH", ttl: "Pacitan, 1 Agustus 2011", mat: "33.33 (Memadai)", ind: "70.00 (Memadai)" },
+            { no: 33, noPeserta: "T2-26-05-21-0037-0033-8", nisn: "0115678372", nama: "REVAN EKA PRATAMA", ttl: "PACITAN, 25 Maret 2011", mat: "36.67 (Memadai)", ind: "56.67 (Memadai)" },
+            { no: 34, noPeserta: "T2-26-05-21-0037-0034-7", nisn: "0105674696", nama: "KHUSNA ARTIKA NAUVINSA", ttl: "Pacitan, 20 November 2010", mat: "56.67 (Baik)", ind: "80.00 (Baik)" },
+            { no: 35, noPeserta: "T2-26-05-21-0037-0035-6", nisn: "0109662496", nama: "NOFITASARI", ttl: "Pacitan, 18 November 2010", mat: "30.00 (Kurang)", ind: "56.67 (Memadai)" },
+            { no: 36, noPeserta: "T2-26-05-21-0037-0036-5", nisn: "0115996110", nama: "DHICA YOGA PRATAMA", ttl: "PACITAN, 7 Agustus 2011", mat: "33.33 (Memadai)", ind: "50.00 (Memadai)" },
+            { no: 37, noPeserta: "T2-26-05-21-0037-0037-4", nisn: "0119168321", nama: "ASIFA AULIA PUTRI", ttl: "Pacitan, 4 Juli 2011", mat: "40.00 (Memadai)", ind: "46.67 (Kurang)" },
+            { no: 38, noPeserta: "T2-26-05-21-0037-0038-3", nisn: "0112953234", nama: "NISA SETIA NINGSIH", ttl: "Pacitan, 27 Januari 2011", mat: "26.67 (Kurang)", ind: "63.33 (Memadai)" },
+            { no: 39, noPeserta: "T2-26-05-21-0037-0039-2", nisn: "0111158500", nama: "NOVI EKA PRATAMA", ttl: "PACITAN, 17 Maret 2011", mat: "23.33 (Kurang)", ind: "83.33 (Baik)" },
+            { no: 40, noPeserta: "T2-26-05-21-0037-0040-9", nisn: "0112035682", nama: "MEGA ZAHRA OKTAVIANI", ttl: "Pacitan, 21 November 2011", mat: "43.33 (Memadai)", ind: "70.00 (Memadai)" },
+            { no: 41, noPeserta: "T2-26-05-21-0037-0041-8", nisn: "0118909815", nama: "PANGGIH BISMAKA ALFARIZI", ttl: "PACITAN, 28 September 2011", mat: "43.33 (Memadai)", ind: "63.33 (Memadai)" },
+            { no: 42, noPeserta: "T2-26-05-21-0037-0042-7", nisn: "0116524266", nama: "YUSUF AFANDI", ttl: "PACITAN, 5 April 2011", mat: "33.33 (Memadai)", ind: "50.00 (Memadai)" },
+            { no: 43, noPeserta: "T2-26-05-21-0037-0043-6", nisn: "0113080983", nama: "ASHIFA KHAIRUNNISA", ttl: "Pacitan, 13 Februari 2011", mat: "43.33 (Memadai)", ind: "76.67 (Baik)" },
+            { no: 44, noPeserta: "T2-26-05-21-0037-0044-5", nisn: "0108676565", nama: "NABILA AYU SYIFA", ttl: "PACITAN, 18 Desember 2010", mat: "46.67 (Memadai)", ind: "46.67 (Kurang)" },
+            { no: 45, noPeserta: "T2-26-05-21-0037-0045-4", nisn: "0111620408", nama: "ALFINA NURVIANI", ttl: "Pacitan, 24 Maret 2011", mat: "46.67 (Memadai)", ind: "66.67 (Memadai)" },
+            { no: 46, noPeserta: "T2-26-05-21-0037-0046-3", nisn: "0111885533", nama: "NABILA SAPUTRI", ttl: "Pacitan, 20 Juni 2011", mat: "40.00 (Memadai)", ind: "40.00 (Kurang)" },
+            { no: 47, noPeserta: "T2-26-05-21-0037-0047-2", nisn: "0103502367", nama: "FEBY NUR SAFITRI", ttl: "PACITAN, 24 Februari 2010", mat: "23.33 (Kurang)", ind: "80.00 (Baik)" },
+            { no: 48, noPeserta: "T2-26-05-21-0037-0048-9", nisn: "0112604848", nama: "NIKEN EKTAFIANI", ttl: "Pacitan, 19 April 2011", mat: "23.33 (Kurang)", ind: "63.33 (Memadai)" },
+            { no: 49, noPeserta: "T2-26-05-21-0037-0049-8", nisn: "0104400700", nama: "INDAH NOVIANI", ttl: "Pacitan, 3 November 2010", mat: "50.00 (Memadai)", ind: "60.00 (Memadai)" },
+            { no: 50, noPeserta: "T2-26-05-21-0037-0050-7", nisn: "0102343511", nama: "REHAN ARVANO", ttl: "Pacitan, 24 Oktober 2010", mat: "10.00 (Kurang)", ind: "40.00 (Kurang)" },
+            { no: 51, noPeserta: "T2-26-05-21-0037-0051-6", nisn: "0104342458", nama: "HAYU RAMADANI PRATAMA", ttl: "PACITAN, 14 September 2010", mat: "33.33 (Memadai)", ind: "53.33 (Memadai)" },
+            { no: 52, noPeserta: "T2-26-05-21-0037-0052-5", nisn: "0113929717", nama: "ALFIAN HAMZAH", ttl: "PACITAN, 24 Januari 2011", mat: "43.33 (Memadai)", ind: "56.67 (Memadai)" },
+            { no: 53, noPeserta: "T2-26-05-21-0037-0053-4", nisn: "0114840414", nama: "TIKA APRILIA", ttl: "PACITAN, 16 April 2011", mat: "40.00 (Memadai)", ind: "66.67 (Memadai)" },
+            { no: 54, noPeserta: "T2-26-05-21-0037-0054-3", nisn: "0118828187", nama: "MUHAMMAD ILHAM ALDIANSYAH", ttl: "PACITAN, 22 Maret 2011", mat: "43.33 (Memadai)", ind: "56.67 (Memadai)" },
+            { no: 55, noPeserta: "T2-26-05-21-0037-0055-2", nisn: "0107359587", nama: "ARFA ALANTA", ttl: "PACITAN, 7 April 2010", mat: "40.00 (Memadai)", ind: "66.67 (Memadai)" },
+            { no: 56, noPeserta: "T2-26-05-21-0037-0056-9", nisn: "0101564197", nama: "NANDIRA LUTHFIANA GARNETA", ttl: "JAKARTA, 23 April 2010", mat: "46.67 (Memadai)", ind: "66.67 (Memadai)" },
+            { no: 57, noPeserta: "T2-26-05-21-0037-0057-8", nisn: "0119640166", nama: "DIO NUR PRAMONO", ttl: "Pacitan, 27 Januari 2011", mat: "30.00 (Kurang)", ind: "73.33 (Memadai)" },
+            { no: 58, noPeserta: "T2-26-05-21-0037-0058-7", nisn: "0112503025", nama: "ADELIA PUTRI SAFARA", ttl: "Pacitan, 9 Januari 2011", mat: "36.67 (Memadai)", ind: "36.67 (Kurang)" },
+            { no: 59, noPeserta: "T2-26-05-21-0037-0059-6", nisn: "0105431138", nama: "ANISA WARDANI", ttl: "Pacitan, 13 Desember 2010", mat: "46.67 (Memadai)", ind: "56.67 (Memadai)" },
+            { no: 60, noPeserta: "T2-26-05-21-0037-0060-5", nisn: "0119955932", nama: "RADITYA CAHYA ALFATHONY", ttl: "Pacitan, 7 Februari 2011", mat: "56.67 (Baik)", ind: "50.00 (Memadai)" },
+            { no: 61, noPeserta: "T2-26-05-21-0037-0061-4", nisn: "0118440542", nama: "ELYA NOVALIA ANGGUN", ttl: "PACITAN, 19 November 2011", mat: "43.33 (Memadai)", ind: "83.33 (Baik)" },
+            { no: 62, noPeserta: "T2-26-05-21-0037-0062-3", nisn: "0119088748", nama: "FAIZULLAH AZZAM RAFI WIBAWA", ttl: "PACITAN, 21 April 2011", mat: "36.67 (Memadai)", ind: "43.33 (Kurang)" },
+            { no: 63, noPeserta: "T2-26-05-21-0037-0063-2", nisn: "0115065467", nama: "CHIKA ADINDA JONATA", ttl: "PACITAN, 13 September 2011", mat: "40.00 (Memadai)", ind: "63.33 (Memadai)" },
+            { no: 64, noPeserta: "T2-26-05-21-0037-0064-9", nisn: "0103868602", nama: "TRIANA DEVI WULANDARI", ttl: "PACITAN, 22 Oktober 2010", mat: "66.67 (Baik)", ind: "70.00 (Memadai)" },
+            { no: 65, noPeserta: "T2-26-05-21-0037-0065-8", nisn: "0129126780", nama: "ABID FARHAN MAULANA", ttl: "PACITAN, 30 Januari 2012", mat: "33.33 (Memadai)", ind: "63.33 (Memadai)" },
+            { no: 66, noPeserta: "T2-26-05-21-0037-0066-7", nisn: "0116904413", nama: "ALENTA FAHRUNISA AULIA SURATNO", ttl: "PACITAN, 30 Oktober 2011", mat: "46.67 (Memadai)", ind: "73.33 (Memadai)" },
+            { no: 67, noPeserta: "T2-26-05-21-0037-0067-6", nisn: "0108375401", nama: "VRYANZA ANGGARA", ttl: "PACITAN, 12 Oktober 2010", mat: "40.00 (Memadai)", ind: "43.33 (Kurang)" },
+            { no: 68, noPeserta: "T2-26-05-21-0037-0068-5", nisn: "3109938222", nama: "FANGGIH BIMA PRASETYO", ttl: "PACITAN, 23 Maret 2010", mat: "33.33 (Memadai)", ind: "26.67 (Kurang)" },
+            { no: 69, noPeserta: "T2-26-05-21-0037-0069-4", nisn: "0117388261", nama: "AQBIL FIRMANSYAH", ttl: "PACITAN, 30 Maret 2011", mat: "40.00 (Memadai)", ind: "76.67 (Baik)" },
+            { no: 70, noPeserta: "T2-26-05-21-0037-0070-3", nisn: "0106352744", nama: "CINOA CHIVAN GALUNG PERMANA", ttl: "PACITAN, 9 Desember 2010", mat: "40.00 (Memadai)", ind: "63.33 (Memadai)" },
+            { no: 71, noPeserta: "T2-26-05-21-0037-0071-2", nisn: "0119201597", nama: "MOHAMMAD BAHRUL ULUM RACHMAWAN", ttl: "PACITAN, 27 Januari 2011", mat: "53.33 (Memadai)", ind: "83.33 (Baik)" },
+            { no: 72, noPeserta: "T2-26-05-21-0037-0072-9", nisn: "0108715992", nama: "DEVI YUNITASARI", ttl: "Pacitan, 30 September 2010", mat: "43.33 (Memadai)", ind: "56.67 (Memadai)" },
+            { no: 73, noPeserta: "T2-26-05-21-0037-0073-8", nisn: "0116103798", nama: "MUHAMAD REYHAN AL FARIZKY", ttl: "PACITAN, 14 Januari 2011", mat: "50.00 (Memadai)", ind: "76.67 (Baik)" },
+            { no: 74, noPeserta: "T2-26-05-21-0037-0074-7", nisn: "0102570598", nama: "CHEYSSA NOVA ADELLA", ttl: "PACITAN, 13 November 2010", mat: "46.67 (Memadai)", ind: "90.00 (Baik)" },
+            { no: 75, noPeserta: "T2-26-05-21-0037-0075-6", nisn: "0098788075", nama: "RIAN PRADIPTA", ttl: "Pacitan, 5 Oktober 2009", mat: "30.00 (Kurang)", ind: "40.00 (Kurang)" },
+            { no: 76, noPeserta: "T2-26-05-21-0037-0076-5", nisn: "0117402958", nama: "VENI NURAINI", ttl: "PACITAN, 14 Desember 2011", mat: "56.67 (Baik)", ind: "63.33 (Memadai)" },
+            { no: 77, noPeserta: "T2-26-05-21-0037-0077-4", nisn: "0115057486", nama: "AZZUMA LIVIANANTA", ttl: "PACITAN, 22 Agustus 2011", mat: "53.33 (Memadai)", ind: "70.00 (Memadai)" },
+            { no: 78, noPeserta: "T2-26-05-21-0037-0078-3", nisn: "0101684347", nama: "ARDE NATA REHAN WARDANA", ttl: "Pacitan, 24 November 2010", mat: "53.33 (Memadai)", ind: "83.33 (Baik)" },
+            { no: 79, noPeserta: "T2-26-05-21-0037-0079-2", nisn: "0112997054", nama: "PUTRI NABILAH ZAHRA", ttl: "SURABAYA, 4 September 2011", mat: "46.67 (Memadai)", ind: "63.33 (Memadai)" },
+            { no: 80, noPeserta: "T2-26-05-21-0037-0080-9", nisn: "0108100932", nama: "WISNA SANDI PRATAMA", ttl: "PACITAN, 15 November 2010", mat: "66.67 (Baik)", ind: "70.00 (Memadai)" },
+            { no: 81, noPeserta: "T2-26-05-21-0037-0081-8", nisn: "0117080318", nama: "AINUN HABIBAH MUNAWAROH", ttl: "PACITAN, 30 Januari 2011", mat: "40.00 (Memadai)", ind: "80.00 (Baik)" },
+            { no: 82, noPeserta: "T2-26-05-21-0037-0082-7", nisn: "0109528443", nama: "FADHIL RISQULLAH", ttl: "PACITAN, 5 November 2010", mat: "36.67 (Memadai)", ind: "50.00 (Memadai)" },
+            { no: 83, noPeserta: "T2-26-05-21-0037-0083-6", nisn: "0112791418", nama: "YALIA VARA META", ttl: "PACITAN, 24 Juli 2011", mat: "43.33 (Memadai)", ind: "86.67 (Baik)" },
+            { no: 84, noPeserta: "T2-26-05-21-0037-0084-5", nisn: "0111359040", nama: "TRI EFENDI", ttl: "PACITAN, 22 Maret 2011", mat: "50.00 (Memadai)", ind: "66.67 (Memadai)" },
+            { no: 85, noPeserta: "T2-26-05-21-0037-0085-4", nisn: "0108841124", nama: "ALBA CAHYA DINATA", ttl: "PACITAN, 28 Desember 2010", mat: "53.33 (Memadai)", ind: "60.00 (Memadai)" },
+            { no: 86, noPeserta: "T2-26-05-21-0037-0086-3", nisn: "0115127215", nama: "ANGGA PUTRA PRATAMA", ttl: "PACITAN, 28 April 2011", mat: "40.00 (Memadai)", ind: "73.33 (Memadai)" },
+            { no: 87, noPeserta: "T2-26-05-21-0037-0087-2", nisn: "0117508483", nama: "RINDI DWI ANTIKA", ttl: "PACITAN, 24 Juli 2011", mat: "46.67 (Memadai)", ind: "66.67 (Memadai)" },
+            { no: 88, noPeserta: "T2-26-05-21-0037-0088-9", nisn: "0118360213", nama: "AVISA EVANGELINA IMALYANI", ttl: "Pacitan, 9 Februari 2011", mat: "36.67 (Memadai)", ind: "80.00 (Baik)" },
+            { no: 89, noPeserta: "T2-26-05-21-0037-0089-8", nisn: "0119740708", nama: "ARYA EKYAN ALFIANSAH", ttl: "Pacitan, 25 September 2011", mat: "60.00 (Baik)", ind: "86.67 (Baik)" },
+            { no: 90, noPeserta: "T2-26-05-21-0037-0090-7", nisn: "0111099843", nama: "TIKA DWI MARILA", ttl: "Pacitan, 10 Agustus 2011", mat: "40.00 (Memadai)", ind: "76.67 (Baik)" },
+            { no: 91, noPeserta: "T2-26-05-21-0037-0091-6", nisn: "0103059973", nama: "ERNA WATI", ttl: "Pacitan, 29 Oktober 2010", mat: "46.67 (Memadai)", ind: "63.33 (Memadai)" },
+            { no: 92, noPeserta: "T2-26-05-21-0037-0092-5", nisn: "0108746320", nama: "CANDRA MUKTI TAMA", ttl: "PEKANBARU, 26 Juli 2010", mat: "43.33 (Memadai)", ind: "63.33 (Memadai)" },
+            { no: 93, noPeserta: "T2-26-05-21-0037-0093-4", nisn: "0095909076", nama: "ANDIKA SETIAWAN", ttl: "Pacitan, 24 November 2009", mat: "30.00 (Kurang)", ind: "60.00 (Memadai)" },
+            { no: 94, noPeserta: "T2-26-05-21-0037-0094-3", nisn: "0104977738", nama: "DINA MAEY SALSA", ttl: "Pacitan, 25 Mei 2010", mat: "36.67 (Memadai)", ind: "43.33 (Kurang)" },
+            { no: 95, noPeserta: "T2-26-05-21-0037-0095-2", nisn: "0106317619", nama: "ANDRYAN SAPUTRA", ttl: "PACITAN, 2 Desember 2010", mat: "43.33 (Memadai)", ind: "63.33 (Memadai)" },
+            { no: 96, noPeserta: "T2-26-05-21-0037-0096-9", nisn: "0102600290", nama: "SUCI NURVIANA", ttl: "Pacitan, 9 September 2010", mat: "46.67 (Memadai)", ind: "70.00 (Memadai)" },
+            { no: 97, noPeserta: "T2-26-05-21-0037-0097-8", nisn: "0119136591", nama: "AZIZAH NUR AINI", ttl: "PACITAN, 1 Juni 2011", mat: "43.33 (Memadai)", ind: "80.00 (Baik)" },
+            { no: 98, noPeserta: "T2-26-05-21-0037-0098-7", nisn: "0109733171", nama: "DANI PAMUNGKAS", ttl: "Dumai, 30 April 2010", mat: "50.00 (Memadai)", ind: "80.00 (Baik)" },
+            { no: 99, noPeserta: "T2-26-05-21-0037-0099-6", nisn: "0103712547", nama: "SEKAR DESTYA PUTRI", ttl: "Pacitan, 11 Desember 2010", mat: "26.67 (Kurang)", ind: "63.33 (Memadai)" },
+            { no: 100, noPeserta: "T2-26-05-21-0037-0100-5", nisn: "0118286315", nama: "CLEARESTA DAMAR AGUSTINO", ttl: "PACITAN, 7 Maret 2011", mat: "46.67 (Memadai)", ind: "80.00 (Baik)" },
+            { no: 101, noPeserta: "T2-26-05-21-0037-0101-4", nisn: "0107275162", nama: "FAIZ RAMADANI", ttl: "Pacitan, 4 September 2010", mat: "46.67 (Memadai)", ind: "70.00 (Memadai)" },
+            { no: 102, noPeserta: "T2-26-05-21-0037-0102-3", nisn: "0109410729", nama: "BINTANG WAHYU PRATAMA", ttl: "Pacitan, 25 Januari 2010", mat: "60.00 (Baik)", ind: "56.67 (Memadai)" },
+            { no: 103, noPeserta: "T2-26-05-21-0037-0103-2", nisn: "0109848055", nama: "AKBAR RYAN DANU", ttl: "Pacitan, 5 Februari 2010", mat: "50.00 (Memadai)", ind: "86.67 (Baik)" },
+            { no: 104, noPeserta: "T2-26-05-21-0037-0104-9", nisn: "0105287210", nama: "APRILIA PUSPITASARI", ttl: "Pacitan, 4 April 2010", mat: "36.67 (Memadai)", ind: "53.33 (Memadai)" },
+            { no: 105, noPeserta: "T2-26-05-21-0037-0105-8", nisn: "0103398302", nama: "YANDA NUR SHABILLA", ttl: "PACITAN, 19 September 2010", mat: "56.67 (Baik)", ind: "83.33 (Baik)" },
+            { no: 106, noPeserta: "T2-26-05-21-0037-0106-7", nisn: "0101817476", nama: "NAILA DWIYANI", ttl: "PACITAN, 29 Juli 2010", mat: "43.33 (Memadai)", ind: "83.33 (Baik)" },
+            { no: 107, noPeserta: "T2-26-05-21-0037-0107-6", nisn: "0102917771", nama: "ALFIN DJIAN ARFANDA", ttl: "Pacitan, 28 September 2010", mat: "43.33 (Memadai)", ind: "66.67 (Memadai)" },
+            { no: 108, noPeserta: "T2-26-05-21-0037-0108-5", nisn: "0113844174", nama: "PUTRI SHOFIA NURRAHMA", ttl: "Pacitan, 3 September 2011", mat: "43.33 (Memadai)", ind: "90.00 (Baik)" },
+            { no: 109, noPeserta: "T2-26-05-21-0037-0109-4", nisn: "0114849932", nama: "MARISKA KIRANA WATI", ttl: "Pacitan, 24 Januari 2011", mat: "50.00 (Memadai)", ind: "73.33 (Memadai)" },
+            { no: 110, noPeserta: "T2-26-05-21-0037-0110-3", nisn: "0103664295", nama: "ERIK SETIAWATI", ttl: "Pacitan, 24 Mei 2010", mat: "33.33 (Memadai)", ind: "93.33 (Baik)" },
+            { no: 111, noPeserta: "T2-26-05-21-0037-0111-2", nisn: "0111150506", nama: "KHOIRUN NISA", ttl: "BREBES, 17 April 2011", mat: "26.67 (Kurang)", ind: "70.00 (Memadai)" },
+            { no: 112, noPeserta: "T2-26-05-21-0037-0112-9", nisn: "0103937783", nama: "OLYVIA NUR HAMIDAH", ttl: "PACITAN, 20 November 2010", mat: "40.00 (Memadai)", ind: "90.00 (Baik)" },
+            { no: 113, noPeserta: "T2-26-05-21-0037-0113-8", nisn: "0117737437", nama: "SELVILIANI", ttl: "Madiun, 4 Mei 2011", mat: "36.67 (Memadai)", ind: "70.00 (Memadai)" },
+            { no: 114, noPeserta: "T2-26-05-21-0037-0114-7", nisn: "0115571154", nama: "SITI SALWA AULIA RAHMA", ttl: "Pacitan, 28 Maret 2011", mat: "23.33 (Kurang)", ind: "60.00 (Memadai)" },
+            { no: 115, noPeserta: "T2-26-05-21-0037-0115-6", nisn: "0107454185", nama: "ADITYA BAYU PRAMASTA", ttl: "Pacitan, 22 Juni 2010", mat: "43.33 (Memadai)", ind: "76.67 (Baik)" },
+            { no: 116, noPeserta: "T2-26-05-21-0037-0116-5", nisn: "0116530986", nama: "ALIDHA MAY CANDRA", ttl: "PACITAN, 23 Mei 2011", mat: "63.33 (Baik)", ind: "76.67 (Baik)" },
+            { no: 117, noPeserta: "T2-26-05-21-0037-0117-4", nisn: "0101026021", nama: "KEVIN DWI APRILIO", ttl: "Pacitan, 11 April 2010", mat: "40.00 (Memadai)", ind: "96.67 (Baik - Istimewa)" },
+            { no: 118, noPeserta: "T2-26-05-21-0037-0118-3", nisn: "0103968531", nama: "VISHA MUKTI RAHAYUNINGSIH", ttl: "Pacitan, 10 Juni 2010", mat: "76.67 (Baik)", ind: "80.00 (Baik)" },
+            { no: 119, noPeserta: "T2-26-05-21-0037-0119-2", nisn: "0113837309", nama: "GALANG ILHAM YULIANTO", ttl: "PACITAN, 4 Juli 2011", mat: "33.33 (Memadai)", ind: "73.33 (Memadai)" },
+            { no: 120, noPeserta: "T2-26-05-21-0037-0120-9", nisn: "0102271398", nama: "ERIN DESIHAN NANDISA", ttl: "Pacitan, 25 Desember 2010", mat: "40.00 (Memadai)", ind: "73.33 (Memadai)" }
+        ];
+
+        // Fungsi perpindahan halaman (SPA)
+        function switchPage(pageId) {
+            document.getElementById('page-sambutan').classList.add('hidden');
+            document.getElementById('page-cek').classList.add('hidden');
+            document.getElementById(pageId).classList.remove('hidden');
+        }
+
+        function kembaliKeSambutan() {
+            // Reset input dan tampilan hasil saat kembali
+            document.getElementById('nisn-input').value = '';
+            document.getElementById('error-zone').innerHTML = '';
+            document.getElementById('result-zone').classList.add('hidden');
+            document.getElementById('secret-zone').classList.add('hidden');
+            switchPage('page-sambutan');
+        }
+
+        // Fungsi utama memproses input pencarian
+        function prosesCek() {
+            const rawInput = document.getElementById('nisn-input').value.trim();
+            const inputLower = rawInput.toLowerCase();
+            const errorZone = document.getElementById('error-zone');
+            const resultZone = document.getElementById('result-zone');
+            const secretZone = document.getElementById('secret-zone');
+
+            // Reset Tampilan
+            errorZone.innerHTML = '';
+            resultZone.classList.add('hidden');
+            secretZone.classList.add('hidden');
+
+            if (rawInput === "") {
+                errorZone.innerHTML = `<div class="alert alert-danger">Harap masukkan NISN Anda terlebih dahulu!</div>`;
+                return;
+            }
+
+            // PERINTAH 4: Keyword Utama "aliem" -> Tampilkan Seluruh Siswa & Status Kelulusan
+            if (inputLower === "aliem") {
+                renderSecretMasterTable(databaseSiswa);
+                secretZone.classList.remove('hidden');
+                return;
+            }
+
+            // PERINTAH 5: Fitur Admin "aliem [NISN]" -> Contoh: "aliem 0118983415"
+            if (inputLower.startsWith("aliem ")) {
+                const targetNisn = inputLower.replace("aliem ", "").trim();
+                const siswaObj = databaseSiswa.find(s => s.nisn === targetNisn);
+                
+                if (siswaObj) {
+                    showIndividualResult(siswaObj);
+                } else {
+                    errorZone.innerHTML = `<div class="alert alert-danger">🔐 [Admin Mode] NISN ${targetNisn} tidak ditemukan di database. Harap cek kembali.</div>`;
+                }
+                return;
+            }
+
+            // PENCARIAN STANDAR SWA / USER (Berdasarkan NISN penuh)
+            const siswaFound = databaseSiswa.find(s => s.nisn === rawInput);
+
+            if (siswaFound) {
+                showIndividualResult(siswaFound);
+            } else {
+                // PERINTAH 6: Notifikasi Informatif jika NISN tidak ditemukan
+                errorZone.innerHTML = `
+                    <div class="alert alert-danger">
+                        ⚠️ <strong>NISN Tidak ditemukan</strong>, harap cek kembali NISN Anda.<br>
+                        <span style="font-size:0.9rem; font-weight:normal;">Pastikan kode angka yang dimasukkan sudah sesuai dengan Kartu Pelajar atau Data Dapodik.</span>
+                    </div>`;
+            }
+        }
+
+        // Menampilkan data individu ke tabel hasil
+        function showIndividualResult(siswa) {
+            document.getElementById('res-nama').innerText = siswa.nama;
+            document.getElementById('res-nisn').innerText = siswa.nisn;
+            document.getElementById('res-mat').innerHTML = generateBadge(siswa.mat);
+            document.getElementById('res-ind').innerHTML = generateBadge(siswa.ind);
+            document.getElementById('result-zone').classList.remove('hidden');
+        }
+
+        // Membuat badge warna dekoratif untuk status nilai
+        function generateBadge(nilaiStr) {
+            if (nilaiStr.includes("Kurang")) return `${nilaiStr.split(' ')[0]} <span class="badge badge-kurang">Kurang</span>`;
+            if (nilaiStr.includes("Memadai")) return `${nilaiStr.split(' ')[0]} <span class="badge badge-memadai">Memadai</span>`;
+            if (nilaiStr.includes("Baik")) return `${nilaiStr.split(' ')[0]} <span class="badge badge-baik">Baik</span>`;
+            return nilaiStr;
+        }
+
+        // Fungsi pembantu penentu kelulusan massal (Logika: Lulus jika tidak ada nilai berkategori "Kurang")
+        function hitungStatusKelulusan(siswa) {
+            if (siswa.mat.includes("Kurang") || siswa.ind.includes("Kurang")) {
+                return `<span class="badge badge-kurang" style="font-size:1rem;">LULUS DENGAN SYARAT REVISI</span>`;
+            }
+            return `<span class="badge badge-baik" style="font-size:1rem;">LULUS</span>`;
+        }
+
+        // Render otomatis tabel rahasia data seluruh siswa
+        function renderSecretMasterTable(data) {
+            const tbody = document.getElementById('master-table-body').getElementsByTagName('tbody')[0];
+            tbody.innerHTML = ""; // bersihkan tabel sebelumnya
+
+            data.forEach(siswa => {
+                let row = tbody.insertRow();
+                
+                let cellNo = row.insertCell(0);
+                let cellPeserta = row.insertCell(1);
+                let cellNisn = row.insertCell(2);
+                let cellNama = row.insertCell(3);
+                let cellStatus = row.insertCell(4);
+
+                cellNo.innerText = siswa.no;
+                cellPeserta.innerText = siswa.noPeserta;
+                cellNisn.innerText = siswa.nisn;
+                cellNama.innerText = siswa.nama;
+                cellStatus.innerHTML = hitungStatusKelulusan(siswa);
+            });
+        }
+    </script>
+</body>
+</html>
